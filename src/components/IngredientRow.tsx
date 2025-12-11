@@ -1,8 +1,5 @@
-// components/IngredientRow.tsx
-import React from 'react';
-import type { IngredientRowProps } from '../types/interfaces';
-
-
+import React from "react";
+import type { IngredientRowProps } from "../types/interfaces";
 
 const IngredientRow: React.FC<IngredientRowProps> = ({
   ingredient,
@@ -18,7 +15,6 @@ const IngredientRow: React.FC<IngredientRowProps> = ({
           checked={isSelected}
           onChange={() => onSelect(ingredient.id)}
           className="w-5 h-5 rounded border-gray-300 text-green-600 focus:ring-green-500 cursor-pointer"
-            
         />
       </div>
 
@@ -35,13 +31,17 @@ const IngredientRow: React.FC<IngredientRowProps> = ({
       </div>
 
       {/* Description */}
-      <div className="flex-1 min-w-0">
-        <p className="text-gray-700 text-sm truncate">{ingredient.description}</p>
+      <div className="flex-1 min-w-0 shrink-1">
+        <p className="text-gray-700 text-sm truncate">
+          {ingredient.description}
+        </p>
       </div>
 
       {/* Status */}
       <div className="w-24 flex-shrink-0 text-right">
-        <span className="text-green-600 font-semibold">{ingredient.status}</span>
+        <span className="text-green-600 font-semibold">
+          {ingredient.status}
+        </span>
       </div>
     </div>
   );

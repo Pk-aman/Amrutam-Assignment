@@ -1,10 +1,9 @@
-// components/Sidebar.tsx
-import React, { useState } from 'react';
-import { 
-  LayoutDashboard, 
-  UserPlus, 
-  Users, 
-  Calendar, 
+import React, { useState } from "react";
+import {
+  LayoutDashboard,
+  UserPlus,
+  Users,
+  Calendar,
   Stethoscope,
   Package,
   Tag,
@@ -12,123 +11,124 @@ import {
   UserCheck,
   Settings,
   Wallet,
-  ReceiptText
-} from 'lucide-react';
-import SidebarButton from './Elements/SidebarButton';
-import type { ViewType } from '../types/navigation';
-import type { MenuItem, SidebarProps } from '../types/interfaces';
-
+  ReceiptText,
+} from "lucide-react";
+import SidebarButton from "./Elements/SidebarButton";
+import type { ViewType } from "../types/navigation";
+import type { MenuItem, SidebarProps } from "../types/interfaces";
 
 const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate }) => {
-  const [expandedItem, setExpandedItem] = useState<string | null>('ingredients');
+  const [expandedItem, setExpandedItem] = useState<string | null>(
+    "ingredients"
+  );
 
   const menuItems: MenuItem[] = [
     {
-      id: 'dashboard',
+      id: "dashboard",
       icon: LayoutDashboard,
-      label: 'Dashboard',
+      label: "Dashboard",
       options: [
-        { label: 'Option 1', view: 'dashboard-option1' },
-        { label: 'Option 2', view: 'dashboard-option2' },
+        { label: "Option 1", view: "dashboard-option1" },
+        { label: "Option 2", view: "dashboard-option2" },
       ],
     },
     {
-      id: 'doctor',
+      id: "doctor",
       icon: UserPlus,
-      label: 'Doctor',
+      label: "Doctor",
       options: [
-        { label: 'Option 1', view: 'doctor-option1' },
-        { label: 'Option 2', view: 'doctor-option2' },
+        { label: "Option 1", view: "doctor-option1" },
+        { label: "Option 2", view: "doctor-option2" },
       ],
     },
     {
-      id: 'patients',
+      id: "patients",
       icon: Users,
-      label: 'Patients',
+      label: "Patients",
       options: [
-        { label: 'Option 1', view: 'patients-option1' },
-        { label: 'Option 2', view: 'patients-option2' },
+        { label: "Option 1", view: "patients-option1" },
+        { label: "Option 2", view: "patients-option2" },
       ],
     },
     {
-      id: 'appointment',
+      id: "appointment",
       icon: Calendar,
-      label: 'Appointment',
+      label: "Appointment",
       options: [
-        { label: 'Option 1', view: 'appointment-option1' },
-        { label: 'Option 2', view: 'appointment-option2' },
+        { label: "Option 1", view: "appointment-option1" },
+        { label: "Option 2", view: "appointment-option2" },
       ],
     },
     {
-      id: 'specialties',
+      id: "specialties",
       icon: Stethoscope,
-      label: 'Specialties',
+      label: "Specialties",
       options: [
-        { label: 'Option 1', view: 'specialties-option1' },
-        { label: 'Option 2', view: 'specialties-option2' },
+        { label: "Option 1", view: "specialties-option1" },
+        { label: "Option 2", view: "specialties-option2" },
       ],
     },
     {
-      id: 'ingredients',
+      id: "ingredients",
       icon: Package,
-      label: 'Ingredients',
+      label: "Ingredients",
       options: [
-        { label: 'Ingredients List', view: 'ingredients-list' },
-        { label: 'Add Ingredients', view: 'ingredients-add' },
+        { label: "Ingredients List", view: "ingredients-list" },
+        { label: "Add Ingredients", view: "ingredients-add" },
       ],
     },
     {
-      id: 'coupons',
+      id: "coupons",
       icon: Tag,
-      label: 'Coupons',
+      label: "Coupons",
       options: [
-        { label: 'Option 1', view: 'coupons-option1' },
-        { label: 'Option 2', view: 'coupons-option2' },
+        { label: "Option 1", view: "coupons-option1" },
+        { label: "Option 2", view: "coupons-option2" },
       ],
     },
     {
-      id: 'concerns',
+      id: "concerns",
       icon: FileQuestion,
-      label: 'Concerns',
+      label: "Concerns",
       options: [
-        { label: 'Option 1', view: 'concerns-option1' },
-        { label: 'Option 2', view: 'concerns-option2' },
+        { label: "Option 1", view: "concerns-option1" },
+        { label: "Option 2", view: "concerns-option2" },
       ],
     },
     {
-      id: 'referral',
+      id: "referral",
       icon: UserCheck,
-      label: 'Referral',
+      label: "Referral",
       options: [
-        { label: 'Option 1', view: 'referral-option1' },
-        { label: 'Option 2', view: 'referral-option2' },
+        { label: "Option 1", view: "referral-option1" },
+        { label: "Option 2", view: "referral-option2" },
       ],
     },
     {
-      id: 'customization',
+      id: "customization",
       icon: Settings,
-      label: 'Customization',
+      label: "Customization",
       options: [
-        { label: 'Option 1', view: 'customization-option1' },
-        { label: 'Option 2', view: 'customization-option2' },
+        { label: "Option 1", view: "customization-option1" },
+        { label: "Option 2", view: "customization-option2" },
       ],
     },
     {
-      id: 'wallet',
+      id: "wallet",
       icon: Wallet,
-      label: 'Wallet',
+      label: "Wallet",
       options: [
-        { label: 'Option 1', view: 'wallet-option1' },
-        { label: 'Option 2', view: 'wallet-option2' },
+        { label: "Option 1", view: "wallet-option1" },
+        { label: "Option 2", view: "wallet-option2" },
       ],
     },
     {
-      id: 'refund',
+      id: "refund",
       icon: ReceiptText,
-      label: 'Refund',
+      label: "Refund",
       options: [
-        { label: 'Option 1', view: 'refund-option1' },
-        { label: 'Option 2', view: 'refund-option2' },
+        { label: "Option 1", view: "refund-option1" },
+        { label: "Option 2", view: "refund-option2" },
       ],
     },
   ];
@@ -142,7 +142,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate }) => {
   };
 
   return (
-    <aside className="w-80 h-screen bg-white border-r border-gray-200 overflow-y-auto rounded-r-2xl">
+    <aside className="w-80 w-min-80 h-screen bg-white border-r border-gray-200 overflow-y-auto rounded-r-2xl">
       <div className="p-4 space-y-1">
         {menuItems.map((item) => (
           <SidebarButton
@@ -159,17 +159,21 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate }) => {
                 key={index}
                 onClick={() => handleOptionClick(option.view)}
                 className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-gray-50 transition-all ${
-                  currentView === option.view ? 'bg-green-50' : ''
+                  currentView === option.view ? "bg-green-50" : ""
                 }`}
               >
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${
-                  option.label.includes('List') ? 'bg-green-100' : 'bg-gray-200'
-                }`}>
+                <div
+                  className={`w-9 h-9 rounded-lg flex items-center justify-center bg-gray-200`}
+                >
                   <Calendar className="w-5 h-5 text-gray-600" />
                 </div>
-                <span className={`text-sm font-medium ${
-                  currentView === option.view ? 'text-green-700' : 'text-gray-700'
-                }`}>
+                <span
+                  className={`text-sm font-medium ${
+                    currentView === option.view
+                      ? "text-green-700"
+                      : "text-gray-700"
+                  }`}
+                >
                   {option.label}
                 </span>
               </button>

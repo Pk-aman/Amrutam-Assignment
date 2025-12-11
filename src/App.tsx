@@ -1,9 +1,14 @@
 // App.tsx
-import React from 'react';
-import Layout from './components/Layout';
+import React from "react";
+import Layout from "./components/Layout";
+import IngredientsProvider from "./context/IngredientsProvider";
 
 const App: React.FC = () => {
-  return <Layout />;
+  return (
+    <IngredientsProvider>
+      <Layout />
+    </IngredientsProvider>
+  );
 };
 
 export default App;

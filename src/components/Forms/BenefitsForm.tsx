@@ -1,7 +1,9 @@
-// components/Forms/BenefitsForm.tsx
-import React, { useState } from 'react';
-import { X, Heart, Smile } from 'lucide-react';
-import type { BenefitsData } from '../../types/addIngredient';
+import React, { useState } from "react";
+import { X } from "lucide-react";
+import type { BenefitsData, BenefitItem } from "../../types/addIngredient";
+import EmojiPicker from "../EmojiPicker";
+import SelectInput from "../Elements/SelectInput";
+import TextInput from "../Elements/TextInput";
 
 interface BenefitsFormProps {
   onNext: (data: BenefitsData) => void;
@@ -9,65 +11,68 @@ interface BenefitsFormProps {
   initialData?: BenefitsData;
 }
 
-const BenefitsForm: React.FC<BenefitsFormProps> = ({ 
-  onNext, 
-  onBack, 
-  initialData 
+const BenefitsForm: React.FC<BenefitsFormProps> = ({
+  onNext,
+  onBack,
+  initialData,
 }) => {
-  const [whyToUse, setWhyToUse] = useState<string[]>(initialData?.whyToUse || [
-    'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem Ipsum Has Been.',
-    'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem Ipsum Has Been.',
-  ]);
-  const [newWhyToUse, setNewWhyToUse] = useState('');
+  const [whyToUse, setWhyToUse] = useState<string[]>(
+    initialData?.whyToUse || [""]
+  );
 
-  const [benefits, setBenefits] = useState<string[]>(initialData?.benefits || [
-    'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem Ipsum Has Been.',
-    'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem Ipsum Has Been.',
-    'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem Ipsum Has Been.',
-  ]);
-  const [newBenefit, setNewBenefit] = useState('');
+  const [benefits, setBenefits] = useState<BenefitItem[]>(
+    initialData?.benefits && initialData.benefits.length > 0
+      ? initialData.benefits
+      : [{ text: "", emoji: "❤️" }]
+  );
 
   const [formData, setFormData] = useState({
-    vata: initialData?.vata || '',
-    kapha: initialData?.kapha || '',
-    pitta: initialData?.pitta || '',
-    vataReason: initialData?.vataReason || '',
-    kaphaReason: initialData?.kaphaReason || '',
-    pittaReason: initialData?.pittaReason || '',
+    vata: initialData?.vata || "",
+    kapha: initialData?.kapha || "",
+    pitta: initialData?.pitta || "",
+    vataReason: initialData?.vataReason || "",
+    kaphaReason: initialData?.kaphaReason || "",
+    pittaReason: initialData?.pittaReason || "",
   });
 
-  const addWhyToUse = () => {
-    if (newWhyToUse.trim()) {
-      setWhyToUse([...whyToUse, newWhyToUse]);
-      setNewWhyToUse('');
+  const addWhyToUseItem = (): void => {
+    setWhyToUse([...whyToUse, ""]);
+  };
+
+  const removeWhyToUse = (index: number): void => {
+    if (whyToUse.length > 1) {
+      setWhyToUse(whyToUse.filter((_, i) => i !== index));
     }
   };
 
-  const removeWhyToUse = (index: number) => {
-    setWhyToUse(whyToUse.filter((_, i) => i !== index));
+  const addBenefitItem = (): void => {
+    setBenefits([...benefits, { text: "", emoji: "❤️" }]);
   };
 
-  const addBenefit = () => {
-    if (newBenefit.trim()) {
-      setBenefits([...benefits, newBenefit]);
-      setNewBenefit('');
+  const removeBenefit = (index: number): void => {
+    if (benefits.length > 1) {
+      setBenefits(benefits.filter((_, i) => i !== index));
     }
   };
 
-  const removeBenefit = (index: number) => {
-    setBenefits(benefits.filter((_, i) => i !== index));
+  const handleEmojiSelect = (index: number, emoji: string): void => {
+    const updated = [...benefits];
+    updated[index].emoji = emoji;
+    setBenefits(updated);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ): void => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent): void => {
     e.preventDefault();
     const benefitsData: BenefitsData = {
       ...formData,
-      whyToUse,
-      benefits,
+      whyToUse: whyToUse.filter((item) => item.trim() !== ""),
+      benefits: benefits.filter((b) => b.text.trim() !== ""), // Now saves full objects with emoji
     };
     onNext(benefitsData);
   };
@@ -76,7 +81,9 @@ const BenefitsForm: React.FC<BenefitsFormProps> = ({
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Why To Use Section */}
       <div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Why To Use?</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          Why To Use?
+        </h3>
         <div className="space-y-3">
           {whyToUse.map((item, index) => (
             <div key={index} className="flex items-center gap-3">
@@ -88,139 +95,103 @@ const BenefitsForm: React.FC<BenefitsFormProps> = ({
                   updated[index] = e.target.value;
                   setWhyToUse(updated);
                 }}
+                placeholder="Enter Here"
                 className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
               />
-              <button
-                type="button"
-                onClick={() => removeWhyToUse(index)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-              >
-                <X className="w-5 h-5 text-gray-600" />
-              </button>
+              {whyToUse.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeWhyToUse(index)}
+                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                >
+                  <X className="w-5 h-5 text-gray-600" />
+                </button>
+              )}
             </div>
           ))}
-          <div className="flex items-center gap-3">
-            <input
-              type="text"
-              value={newWhyToUse}
-              onChange={(e) => setNewWhyToUse(e.target.value)}
-              placeholder="Enter Here"
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-            <button
-              type="button"
-              onClick={addWhyToUse}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-            >
-              <X className="w-5 h-5 text-gray-600" />
-            </button>
-          </div>
         </div>
         <button
           type="button"
-          onClick={addWhyToUse}
+          onClick={addWhyToUseItem}
           className="mt-3 text-sm text-green-700 font-medium hover:text-green-800"
         >
-          Add Another Items
+          + Add Another Item
         </button>
       </div>
 
       {/* Prakriti Impact Section */}
       <div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Prakriti Impact</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">
+          Prakriti Impact
+        </h3>
         <div className="grid grid-cols-3 gap-4 mb-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Vata<span className="text-red-500">*</span>
-            </label>
-            <select
-              name="vata"
-              value={formData.vata}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            >
-              <option value="">Select</option>
-              <option value="Balanced">Balanced</option>
-              <option value="Mildly increasing">Mildly increasing</option>
-              <option value="Unbalanced">Unbalanced</option>
-              <option value="Aggravate">Aggravate</option>
-            </select>
-          </div>
+          <SelectInput
+            name="vata"
+            label="Vata"
+            value={formData.vata}
+            options={[
+              { value: "Balanced", label: "Balanced" },
+              { value: "Mildly increasing", label: "Mildly increasing" },
+              { value: "Unbalanced", label: "Unbalanced" },
+              { value: "Aggravate", label: "Aggravate" },
+            ]}
+            onChange={handleChange}
+            required
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Kapha<span className="text-red-500">*</span>
-            </label>
-            <select
-              name="kapha"
-              value={formData.kapha}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            >
-              <option value="">Select</option>
-              <option value="increase">Increase</option>
-              <option value="decrease">Decrease</option>
-              <option value="balance">Balance</option>
-            </select>
-          </div>
+          <SelectInput
+            name="kapha"
+            label="Kapha"
+            value={formData.kapha}
+            options={[
+              { value: "Balanced", label: "Balanced" },
+              { value: "Mildly increasing", label: "Mildly increasing" },
+              { value: "Unbalanced", label: "Unbalanced" },
+              { value: "Aggravate", label: "Aggravate" },
+            ]}
+            onChange={handleChange}
+            required
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Pitta<span className="text-red-500">*</span>
-            </label>
-            <select
-              name="pitta"
-              value={formData.pitta}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            >
-              <option value="">Select</option>
-              <option value="increase">Increase</option>
-              <option value="decrease">Decrease</option>
-              <option value="balance">Balance</option>
-            </select>
-          </div>
+          <SelectInput
+            name="pitta"
+            label="Pitta"
+            value={formData.pitta}
+            options={[
+              { value: "Balanced", label: "Balanced" },
+              { value: "Mildly increasing", label: "Mildly increasing" },
+              { value: "Unbalanced", label: "Unbalanced" },
+              { value: "Aggravate", label: "Aggravate" },
+            ]}
+            onChange={handleChange}
+            required
+          />
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Vata Reason</label>
-            <input
-              type="text"
-              name="vataReason"
-              value={formData.vataReason}
-              onChange={handleChange}
-              placeholder="Type here..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-          </div>
+        <div className="grid grid-cols-3 gap-4 mt-7">
+          <TextInput
+            label="Vata Reason"
+            name="vataReason"
+            value={formData.vataReason}
+            onChange={handleChange}
+            placeholder="Type here..."
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Kapha Reason</label>
-            <input
-              type="text"
-              name="kaphaReason"
-              value={formData.kaphaReason}
-              onChange={handleChange}
-              placeholder="Type here..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-          </div>
+          <TextInput
+            label="Kapha Reason"
+            name="kaphaReason"
+            value={formData.kaphaReason}
+            onChange={handleChange}
+            placeholder="Type here..."
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Pitta Reason</label>
-            <input
-              type="text"
-              name="pittaReason"
-              value={formData.pittaReason}
-              onChange={handleChange}
-              placeholder="Type here..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
-          </div>
+          <TextInput
+            label="Pitta Reason"
+            name="pittaReason"
+            value={formData.pittaReason}
+            onChange={handleChange}
+            placeholder="Type here..."
+          />
         </div>
       </div>
 
@@ -230,46 +201,42 @@ const BenefitsForm: React.FC<BenefitsFormProps> = ({
         <div className="space-y-3">
           {benefits.map((item, index) => (
             <div key={index} className="flex items-center gap-3">
-              {index === 0 && (
-                <div className="w-20 h-16 border-2 border-dashed border-gray-300 rounded-lg bg-green-50 flex items-center justify-center flex-shrink-0">
-                  <Heart className="w-6 h-6 text-red-500" fill="currentColor" />
-                </div>
-              )}
-              {index > 0 && (
-                <button
-                  type="button"
-                  className="w-20 h-16 border border-gray-300 rounded-lg bg-white flex flex-col items-center justify-center flex-shrink-0 hover:bg-gray-50"
-                >
-                  <Smile className="w-5 h-5 text-gray-400" />
-                  <span className="text-[10px] text-gray-600 mt-1">Add Emoji</span>
-                </button>
-              )}
+              <div className="flex-shrink-0">
+                <EmojiPicker
+                  currentEmoji={item.emoji}
+                  onEmojiSelect={(emoji) => handleEmojiSelect(index, emoji)}
+                />
+              </div>
+
               <input
                 type="text"
-                value={item}
+                value={item.text}
                 onChange={(e) => {
                   const updated = [...benefits];
-                  updated[index] = e.target.value;
+                  updated[index].text = e.target.value;
                   setBenefits(updated);
                 }}
+                placeholder="Enter benefit description"
                 className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
               />
-              <button
-                type="button"
-                onClick={() => removeBenefit(index)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-              >
-                <X className="w-5 h-5 text-gray-600" />
-              </button>
+              {benefits.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeBenefit(index)}
+                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors flex-shrink-0"
+                >
+                  <X className="w-5 h-5 text-gray-600" />
+                </button>
+              )}
             </div>
           ))}
         </div>
         <button
           type="button"
-          onClick={addBenefit}
+          onClick={addBenefitItem}
           className="mt-3 text-sm text-green-700 font-medium hover:text-green-800"
         >
-          Add Another Items
+          + Add Another Item
         </button>
       </div>
 
@@ -285,13 +252,7 @@ const BenefitsForm: React.FC<BenefitsFormProps> = ({
           type="submit"
           className="px-12 py-2.5 bg-green-700 text-white rounded-lg font-medium hover:bg-green-800 transition-colors"
         >
-          Save
-        </button>
-        <button
-          type="submit"
-          className="px-12 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors"
-        >
-          Next
+          Save & Next
         </button>
       </div>
     </form>

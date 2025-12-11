@@ -1,7 +1,8 @@
-// components/Forms/OtherForm.tsx
-import React, { useState } from 'react';
-import { Plus, X } from 'lucide-react';
-import type { OtherData, PlantPart } from '../../types/addIngredient';
+import React, { useState } from "react";
+import { Plus, X } from "lucide-react";
+import type { OtherData, PlantPart } from "../../types/addIngredient";
+import SelectInput from "../Elements/SelectInput";
+import TextInput from "../Elements/TextInput";
 
 interface OtherFormProps {
   onNext: (data: OtherData) => void;
@@ -9,20 +10,39 @@ interface OtherFormProps {
   initialData?: OtherData;
 }
 
-const OtherForm: React.FC<OtherFormProps> = ({ onNext, onBack, initialData }) => {
+const OtherForm: React.FC<OtherFormProps> = ({
+  onNext,
+  onBack,
+  initialData,
+}) => {
   const [plantParts, setPlantParts] = useState<PlantPart[]>(
     initialData?.plantParts || [
-      { type: 'Leave', description: 'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem...' },
-      { type: 'Bark', description: 'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem...' },
-      { type: 'Root', description: 'Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem...' },
+      {
+        type: "Leave",
+        description:
+          "Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem...",
+      },
+      {
+        type: "Bark",
+        description:
+          "Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem...",
+      },
+      {
+        type: "Root",
+        description:
+          "Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem...",
+      },
     ]
   );
 
-  const [newPlantPart, setNewPlantPart] = useState({ type: '', description: '' });
+  const [newPlantPart, setNewPlantPart] = useState({
+    type: "",
+    description: "",
+  });
 
   const [formData, setFormData] = useState({
-    bestCombinedWith: initialData?.bestCombinedWith || '',
-    geographicalLocations: initialData?.geographicalLocations || '',
+    bestCombinedWith: initialData?.bestCombinedWith || "",
+    geographicalLocations: initialData?.geographicalLocations || "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,7 +52,7 @@ const OtherForm: React.FC<OtherFormProps> = ({ onNext, onBack, initialData }) =>
   const addPlantPart = () => {
     if (newPlantPart.type.trim() && newPlantPart.description.trim()) {
       setPlantParts([...plantParts, newPlantPart]);
-      setNewPlantPart({ type: '', description: '' });
+      setNewPlantPart({ type: "", description: "" });
     }
   };
 
@@ -55,8 +75,26 @@ const OtherForm: React.FC<OtherFormProps> = ({ onNext, onBack, initialData }) =>
 
         {/* Add New Plant Part */}
         <div className="grid grid-cols-[300px_1fr_auto] gap-3 mb-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+          <div className="mt-3">
+            <SelectInput
+              name="plantPart"
+              label="Plant Part"
+              value={newPlantPart.type}
+              options={[
+                { value: "Leaf", label: "Leaf" },
+                { value: "Root", label: "Root" },
+                { value: "Root bark", label: "Root bark" },
+                { value: "Bark", label: "Bark" },
+                { value: "Fruits", label: "Fruits" },
+                { value: "Juice/Extract", label: "Juice/Extract" },
+                { value: "Pulp", label: "Pulp" },
+              ]}
+              onChange={(e) =>
+                setNewPlantPart({ ...newPlantPart, type: e.target.value })
+              }
+              required
+            />
+            {/* <label className="block text-sm font-medium text-gray-700 mb-2">
               Plant Part<span className="text-red-500">*</span>
             </label>
             <select
@@ -65,27 +103,29 @@ const OtherForm: React.FC<OtherFormProps> = ({ onNext, onBack, initialData }) =>
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
             >
               <option value="">Select</option>
-              <option value="Leave">Leave</option>
-              <option value="Bark">Bark</option>
+              <option value="Leaf">Leaf</option>
               <option value="Root">Root</option>
-              <option value="Flower">Flower</option>
-              <option value="Seed">Seed</option>
-              <option value="Fruit">Fruit</option>
-            </select>
+              <option value="Root bark">Root bark</option>
+              <option value="Bark">Bark</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Juice/Extract">Juice/Extract</option>
+              <option value="pulp">pulp</option>
+            </select> */}
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Description<span className="text-red-500">*</span>
-            </label>
-            <input
+          <div className="mt-3">
+            <TextInput
+              label="Description"
               type="text"
               value={newPlantPart.description}
               onChange={(e) =>
-                setNewPlantPart({ ...newPlantPart, description: e.target.value })
+                setNewPlantPart({
+                  ...newPlantPart,
+                  description: e.target.value,
+                })
               }
               placeholder="Type here..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              name="description"
             />
           </div>
 
@@ -124,8 +164,12 @@ const OtherForm: React.FC<OtherFormProps> = ({ onNext, onBack, initialData }) =>
               <tbody className="divide-y divide-gray-200">
                 {plantParts.map((part, index) => (
                   <tr key={index} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 text-sm text-gray-900">{part.type}</td>
-                    <td className="px-6 py-4 text-sm text-gray-700">{part.description}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900">
+                      {part.type}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-gray-700">
+                      {part.description}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -136,33 +180,27 @@ const OtherForm: React.FC<OtherFormProps> = ({ onNext, onBack, initialData }) =>
 
       {/* Best Combined With */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Best Combined With<span className="text-red-500">*</span>
-        </label>
-        <input
+        <TextInput
+          label="Best Combined With"
           type="text"
           name="bestCombinedWith"
           value={formData.bestCombinedWith}
           onChange={handleChange}
           placeholder="Type here..."
           required
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
         />
       </div>
 
       {/* Geographical Locations */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Geographical Locations<span className="text-red-500">*</span>
-        </label>
-        <input
+        <TextInput
+          label="Geographical Locations"
           type="text"
           name="geographicalLocations"
           value={formData.geographicalLocations}
           onChange={handleChange}
           placeholder="Type here..."
           required
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
         />
       </div>
 

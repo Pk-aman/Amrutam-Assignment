@@ -1,7 +1,6 @@
-// components/Stepper.tsx
-import React from 'react';
-import { Check } from 'lucide-react';
-import type {StepperProps} from '../types/interfaces'
+import React from "react";
+import { Check } from "lucide-react";
+import type { StepperProps } from "../types/interfaces";
 
 const Stepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
   return (
@@ -12,10 +11,10 @@ const Stepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all ${
                 step.id < currentStep
-                  ? 'bg-green-700 border-green-700'
+                  ? "bg-green-700 border-green-700"
                   : step.id === currentStep
-                  ? 'border-green-700 bg-white'
-                  : 'border-gray-300 bg-white'
+                  ? "border-green-700 bg-white"
+                  : "border-gray-300 bg-white"
               }`}
             >
               {step.id < currentStep ? (
@@ -23,16 +22,16 @@ const Stepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
               ) : (
                 <span
                   className={`text-sm font-medium ${
-                    step.id === currentStep ? 'text-green-700' : 'text-gray-400'
+                    step.id === currentStep ? "text-green-700" : "text-gray-400"
                   }`}
                 >
-                  {String(step.id).padStart(2, '0')}
+                  {String(step.id).padStart(2, "0")}
                 </span>
               )}
             </div>
             <span
               className={`mt-2 text-xs font-medium ${
-                step.id === currentStep ? 'text-gray-900' : 'text-gray-500'
+                step.id === currentStep ? "text-gray-900" : "text-gray-500"
               }`}
             >
               {step.label}
@@ -41,7 +40,7 @@ const Stepper: React.FC<StepperProps> = ({ steps, currentStep }) => {
           {index < steps.length - 1 && (
             <div
               className={`w-24 h-0.5 mx-2 mt-[-20px] ${
-                step.id < currentStep ? 'bg-green-700' : 'bg-gray-300'
+                step.id < currentStep ? "bg-green-700" : "bg-gray-300"
               }`}
             />
           )}

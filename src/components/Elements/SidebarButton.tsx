@@ -1,6 +1,5 @@
-// components/SidebarButton.tsx
-import React, { type ReactNode } from 'react';
-import { ChevronRight, ChevronDown, type LucideIcon } from 'lucide-react';
+import React, { type ReactNode } from "react";
+import { ChevronRight, ChevronDown, type LucideIcon } from "lucide-react";
 
 interface SidebarButtonProps {
   icon: LucideIcon;
@@ -26,31 +25,36 @@ const SidebarButton: React.FC<SidebarButtonProps> = ({
       <button
         onClick={onClick}
         className={`w-full flex items-center justify-between px-4 py-3 rounded-lg transition-all hover:bg-gray-100 ${
-          isActive ? 'bg-gray-100' : ''
+          isActive ? "bg-gray-100" : ""
         }`}
       >
         <div className="flex items-center gap-3">
-          <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${
-            isActive ? 'bg-gray-300' : 'bg-gray-200'
-          }`}>
-            <Icon className="w-5 h-5 text-gray-600" />
+          <div
+            className={`w-9 h-9 rounded-lg flex items-center justify-center ${
+              isActive ? "bg-gray-300" : "bg-gray-200"
+            }`}
+          >
+            <Icon className="w-5 h-5 text-gray-500" />
           </div>
-          <span className={`text-base ${isActive ? 'text-gray-900 font-semibold' : 'text-gray-600 font-medium'}`}>
+          <span
+            className={`text-base ${
+              isActive
+                ? "text-gray-900 font-semibold"
+                : "text-gray-600 font-medium"
+            }`}
+          >
             {label}
           </span>
         </div>
-        {hasDropdown && (
-          isExpanded ? (
+        {hasDropdown &&
+          (isExpanded ? (
             <ChevronDown className="w-5 h-5 text-gray-600" />
           ) : (
             <ChevronRight className="w-5 h-5 text-gray-600" />
-          )
-        )}
+          ))}
       </button>
       {isExpanded && children && (
-        <div className="ml-4 mt-1 space-y-1">
-          {children}
-        </div>
+        <div className="ml-4 mt-1 space-y-1">{children}</div>
       )}
     </div>
   );

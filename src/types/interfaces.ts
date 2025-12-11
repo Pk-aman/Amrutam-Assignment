@@ -26,7 +26,7 @@ export interface SidebarProps {
 }
 
 export interface IngredientRowProps {
-    ingredient: Ingredient;
-    isSelected: boolean;
-    onSelect: (id: string) => void;
-  }
+  ingredient: Ingredient;
+  isSelected: boolean;
+  onSelect: (id: string) => void;
+}
